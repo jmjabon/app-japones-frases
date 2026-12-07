@@ -27,23 +27,47 @@ const DOM = {
 const MACRO_GROUPS = [
     {
         id: 'movilidad',
-        title: 'Movilidad y Alojamiento',
-        islands: ['Tránsito y Navegación', 'Shinkansen y Trenes', 'Hotel y Estancia']
+        title: 'Movilidad, Equipaje y Alojamiento',
+        islands: [
+            'Tránsito y Navegación',
+            'Shinkansen y Trenes',
+            'Hotel y Estancia',
+            'Equipaje y Envíos',
+            'Tiempo y Cantidades'
+        ]
     },
     {
         id: 'gastronomia',
-        title: 'Gastronomía y Compras',
-        islands: ['Compras y Restaurantes', 'Konbini y Comida Rápida', 'Izakaya y Bares', 'Compras y Tax-Free']
+        title: 'Gastronomía, Cafés y Compras',
+        islands: [
+            'Compras y Restaurantes',
+            'Konbini y Comida Rápida',
+            'Izakaya y Bares',
+            'Cafeterías y Dulces',
+            'Compras y Tax-Free'
+        ]
     },
     {
         id: 'cultura',
-        title: 'Cultura y Ocio',
-        islands: ['Turismo y Atracciones', 'Onsen y Tradición']
+        title: 'Cultura, Estaciones y Ocio',
+        islands: [
+            'Turismo y Atracciones',
+            'Onsen y Tradición',
+            'Otoño y Clima (Momiji)',
+            'Reacciones y Opiniones'
+        ]
     },
     {
         id: 'interaccion',
-        title: 'Interacción y Salud',
-        islands: ['Lubricante Social', 'Socialización y Amistad', 'Cortesía y Permisos', 'Crisis y Emergencias', 'Farmacia y Malestares']
+        title: 'Interacción, Dieta y Salud',
+        islands: [
+            'Lubricante Social',
+            'Socialización y Amistad',
+            'Cortesía y Permisos',
+            'Alergias y Dieta',
+            'Crisis y Emergencias',
+            'Farmacia y Malestares'
+        ]
     }
 ];
 

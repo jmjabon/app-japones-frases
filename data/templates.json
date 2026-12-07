@@ -228,5 +228,62 @@
       { "categoria": "Billetes", "es": "billete de ida y vuelta", "ja": "往復切符", "romaji": "oufuku kippu", "furigana": "<ruby>往復切符<rt>おうふくきっぷ</rt></ruby>" },
       { "categoria": "Billetes", "es": "pase de 1 día", "ja": "一日乗車券", "romaji": "ichinichi joushaken", "furigana": "<ruby>一日乗車券<rt>いちにちじょうしゃけん</rt></ruby>" }
     ]
+  },
+  {
+    "id": "tpl_13",
+    "isla": "Alergias y Dieta",
+    "formula": "[ ALIMENTO / INGREDIENTE ] + のアレルギーがあります",
+    "explicacion": "La partícula の (no) conecta el alimento con 'arerugī' (alergia). Es la fórmula oficial y más clara para advertir de restricciones alimentarias en restaurantes.",
+    "es_pattern": "Tengo alergia a {slot}.",
+    "ja_pattern": "{slot}のアレルギーがあります",
+    "romaji_pattern": "{slot} no arerugii ga arimasu",
+    "slots": [
+      { "categoria": "Mariscos y Pescado", "es": "el marisco (crustáceos)", "ja": "甲殻類", "romaji": "koukakurui", "furigana": "<ruby>甲殻類<rt>こうかくるい</rt></ruby>" },
+      { "categoria": "Mariscos y Pescado", "es": "las gambas / langostinos", "ja": "エビ", "romaji": "ebi", "furigana": "エビ" },
+      { "categoria": "Mariscos y Pescado", "es": "el cangrejo", "ja": "カニ", "romaji": "kani", "furigana": "カニ" },
+      { "categoria": "Básicos", "es": "el huevo", "ja": "卵", "romaji": "tamago", "furigana": "<ruby>卵<rt>たまご</rt></ruby>" },
+      { "categoria": "Básicos", "es": "la leche / lácteos", "ja": "牛乳", "romaji": "gyuunyuu", "furigana": "<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>" },
+      { "categoria": "Básicos", "es": "el trigo / gluten", "ja": "小麦", "romaji": "komugi", "furigana": "<ruby>小麦<rt>こむぎ</rt></ruby>" },
+      { "categoria": "Frutos Secos", "es": "los cacahuetes", "ja": "ピーナッツ", "romaji": "piinattsu", "furigana": "ピーナッツ" },
+      { "categoria": "Frutos Secos", "es": "los frutos secos", "ja": "ナッツ類", "romaji": "nattsurui", "furigana": "ナッツ<ruby>類<rt>るい</rt></ruby>" },
+      { "categoria": "Otros", "es": "el trigo sarraceno (soba)", "ja": "そば", "romaji": "soba", "furigana": "そば" },
+      { "categoria": "Otros", "es": "la soja", "ja": "大豆", "romaji": "daizu", "furigana": "<ruby>大豆<rt>だいず</rt></ruby>" }
+    ]
+  },
+  {
+    "id": "tpl_14",
+    "isla": "Equipaje y Envíos",
+    "formula": "[ BULTO ] + を次のホテルに送りたいです",
+    "explicacion": "Fórmula esencial para el servicio japonés de envío de equipaje (Takkyūbin). 'Okuritai desu' expresa tu intención de enviar el bulto a tu siguiente alojamiento.",
+    "es_pattern": "Quiero enviar {slot} al próximo hotel.",
+    "ja_pattern": "{slot}を次のホテルに送りたいです",
+    "romaji_pattern": "{slot} o tsugi no hoteru ni okuritai desu",
+    "slots": [
+      { "categoria": "Maletas", "es": "esta maleta", "ja": "このスーツケース", "romaji": "kono suutsukeesu", "furigana": "このスーツケース" },
+      { "categoria": "Maletas", "es": "estas dos maletas", "ja": "このスーツケース二つ", "romaji": "kono suutsukeesu futatsu", "furigana": "このスーツケース<ruby>二<rt>ふた</rt></ruby>つ" },
+      { "categoria": "Bultos", "es": "esta mochila grande", "ja": "この大きいリュック", "romaji": "kono ookii ryukku", "furigana": "この<ruby>大<rt>おお</rt></ruby>きいリュック" },
+      { "categoria": "Bultos", "es": "esta bolsa de viaje", "ja": "この旅行バッグ", "romaji": "kono ryokou baggu", "furigana": "この<ruby>旅行<rt>りょこう</rt></ruby>バッグ" },
+      { "categoria": "Paquetes", "es": "esta caja de cartón", "ja": "この段ボール箱", "romaji": "kono danbooru-bako", "furigana": "この<ruby>段<rt>だん</rt></ruby>ボール<ruby>箱<rt>ばこ</rt></ruby>" },
+      { "categoria": "Paquetes", "es": "este equipaje", "ja": "この荷物", "romaji": "kono nimotsu", "furigana": "この<ruby>荷物<rt>にもつ</rt></ruby>" }
+    ]
+  },
+  {
+    "id": "tpl_15",
+    "isla": "Cafeterías y Dulces",
+    "formula": "[ BEBIDA / DULCE ] + を一つお願いします",
+    "explicacion": "Estructura exacta para pedir en mostradores de cafeterías y pastelerías. 'Hitotsu' es el contador universal para pedir una unidad de cualquier bebida o dulce.",
+    "es_pattern": "Un/a {slot}, por favor.",
+    "ja_pattern": "{slot}を一つお願いします",
+    "romaji_pattern": "{slot} o hitotsu onegaishimasu",
+    "slots": [
+      { "categoria": "Cafés", "es": "café con leche helado", "ja": "アイスカフェラテ", "romaji": "aisu kaferate", "furigana": "アイスカフェラテ" },
+      { "categoria": "Cafés", "es": "café americano caliente", "ja": "ホットアメリカーノ", "romaji": "hotto amerikaano", "furigana": "ホットアメリカーノ" },
+      { "categoria": "Cafés", "es": "capuchino", "ja": "カプチーノ", "romaji": "kapuchiino", "furigana": "カプチーノ" },
+      { "categoria": "Tés", "es": "matcha latte helado", "ja": "アイス抹茶ラテ", "romaji": "aisu matcha rate", "furigana": "アイス<ruby>抹茶<rt>まっちゃ</rt></ruby>ラテ" },
+      { "categoria": "Tés", "es": "té negro con leche", "ja": "ミルクティー", "romaji": "mirukutii", "furigana": "ミルクティー" },
+      { "categoria": "Dulces", "es": "pastel de queso (cheesecake)", "ja": "チーズケーキ", "romaji": "chiizukeeki", "furigana": "チーズケーキ" },
+      { "categoria": "Dulces", "es": "tarta de fresa", "ja": "いちごのショートケーキ", "romaji": "ichigo no shootokeeki", "furigana": "いちごのショートケーキ" },
+      { "categoria": "Dulces", "es": "dorayaki (pastelito de judía dulce)", "ja": "どら焼き", "romaji": "dorayaki", "furigana": "どら<ruby>焼<rt>や</rt></ruby>き" }
+    ]
   }
 ]
