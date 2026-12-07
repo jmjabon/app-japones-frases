@@ -24,6 +24,29 @@ const DOM = {
     toggleRomaji: document.getElementById('toggle-romaji')
 };
 
+const MACRO_GROUPS = [
+    {
+        id: 'movilidad',
+        title: 'Movilidad y Alojamiento',
+        islands: ['Tránsito y Navegación', 'Shinkansen y Trenes', 'Hotel y Estancia']
+    },
+    {
+        id: 'gastronomia',
+        title: 'Gastronomía y Compras',
+        islands: ['Compras y Restaurantes', 'Konbini y Comida Rápida', 'Izakaya y Bares', 'Compras y Tax-Free']
+    },
+    {
+        id: 'cultura',
+        title: 'Cultura y Ocio',
+        islands: ['Turismo y Atracciones', 'Onsen y Tradición']
+    },
+    {
+        id: 'interaccion',
+        title: 'Interacción y Salud',
+        islands: ['Lubricante Social', 'Socialización y Amistad', 'Cortesía y Permisos', 'Crisis y Emergencias', 'Farmacia y Malestares']
+    }
+];
+
 async function initApp() {
     await StorageManager.loadVocab();
     AudioPlayer.init();
@@ -55,6 +78,19 @@ function setupGlobalListeners() {
 
 function renderMainMenu() {
     const islands = StorageManager.getIslands();
+
+    // Agrupar las islas existentes en los 4 macro-bloques (y capturar cualquiera nueva en "Otros")
+    const assignedIslands = new Set();
+    const groupedBlocks = MACRO_GROUPS.map(group => {
+        const available = group.islands.filter(name => islands.includes(name));
+        available.forEach(name => assignedIslands.add(name));
+        return { ...group, available };
+    }).filter(g => g.available.length > 0);
+
+    const extraIslands = islands.filter(name => !assignedIslands.has(name));
+    if (extraIslands.length > 0) {
+        groupedBlocks.push({ id: 'otros', title: 'Otras Categorías', available: extraIslands });
+    }
     
     DOM.container.innerHTML = `
         <div class="fade-in max-w-md mx-auto space-y-6">
@@ -68,23 +104,55 @@ function renderMainMenu() {
                             <span>${State.activeIslands.length} de ${islands.length} seleccionadas</span>
                             <i data-lucide="chevron-down" class="text-slate-400 group-open:rotate-180 transition-transform"></i>
                         </summary>
-                        <div class="p-3 border-t border-slate-200 flex flex-wrap gap-2 max-h-60 overflow-y-auto">
-                            ${islands.map(isla => {
-                                const isSelected = State.activeIslands.includes(isla);
-                                const medal = StorageManager.getMedal(isla);
-                                const medalBadge = medal ? `
-                                    <span class="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${medal.bg} ${medal.text} ml-1">
-                                        <i data-lucide="${medal.icon}" class="w-2.5 h-2.5"></i> ${medal.name}
-                                    </span>
-                                ` : '';
-
-                                return `
-                                    <button class="isla-btn px-3 py-1.5 rounded-full text-sm font-medium ${isSelected ? 'bg-indigo-100 text-indigo-700 border-indigo-200' : 'bg-white text-slate-500 border-slate-200'} border transition-colors flex items-center" data-isla="${isla}">
-                                        <span>${isla}</span>
-                                        ${medalBadge}
+                        
+                        <div class="border-t border-slate-200">
+                            <!-- Barra Global: Todas / Ninguna -->
+                            <div class="px-3 py-2 bg-slate-100 border-b border-slate-200 flex justify-between items-center">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Selección global</span>
+                                <div class="flex gap-2">
+                                    <button type="button" id="btn-islands-all" class="text-xs font-bold text-indigo-600 hover:bg-indigo-50 px-2.5 py-1 rounded-lg transition-colors">
+                                        Todas
                                     </button>
-                                `;
-                            }).join('')}
+                                    <button type="button" id="btn-islands-none" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg transition-colors">
+                                        Ninguna
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Lista de Macro-Bloques -->
+                            <div class="p-3 space-y-4 max-h-80 overflow-y-auto">
+                                ${groupedBlocks.map(block => {
+                                    const allBlockSelected = block.available.every(i => State.activeIslands.includes(i));
+                                    return `
+                                        <div class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm">
+                                            <div class="flex justify-between items-center mb-2.5 pb-1.5 border-b border-slate-100">
+                                                <span class="text-xs font-extrabold text-slate-700 tracking-tight">${block.title}</span>
+                                                <button type="button" class="toggle-block-btn text-[11px] font-bold px-2 py-0.5 rounded-md transition-colors ${allBlockSelected ? 'text-rose-600 bg-rose-50 hover:bg-rose-100' : 'text-indigo-600 bg-indigo-50 hover:bg-indigo-100'}" data-block="${block.id}">
+                                                    ${allBlockSelected ? 'Quitar bloque' : 'Marcar bloque'}
+                                                </button>
+                                            </div>
+                                            <div class="flex flex-wrap gap-1.5">
+                                                ${block.available.map(isla => {
+                                                    const isSelected = State.activeIslands.includes(isla);
+                                                    const medal = StorageManager.getMedal(isla);
+                                                    const medalBadge = medal ? `
+                                                        <span class="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${medal.bg} ${medal.text} ml-1">
+                                                            <i data-lucide="${medal.icon}" class="w-2.5 h-2.5"></i> ${medal.name}
+                                                        </span>
+                                                    ` : '';
+
+                                                    return `
+                                                        <button type="button" class="isla-btn px-2.5 py-1.5 rounded-full text-xs font-semibold ${isSelected ? 'bg-indigo-100 text-indigo-700 border-indigo-200' : 'bg-slate-50 text-slate-500 border-slate-200'} border transition-colors flex items-center" data-isla="${isla}">
+                                                            <span>${isla}</span>
+                                                            ${medalBadge}
+                                                        </button>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
                         </div>
                     </details>
                 </div>
@@ -161,6 +229,39 @@ function renderMainMenu() {
                 // Si no está, la añadimos
                 State.activeIslands.push(isla);
             }
+            renderMainMenu();
+        });
+    });
+
+// Selección global: Todas / Ninguna
+    document.getElementById('btn-islands-all')?.addEventListener('click', () => {
+        State.activeIslands = [...islands];
+        State.isIslandsMenuOpen = true;
+        renderMainMenu();
+    });
+
+    document.getElementById('btn-islands-none')?.addEventListener('click', () => {
+        State.activeIslands = [];
+        State.isIslandsMenuOpen = true;
+        renderMainMenu();
+    });
+
+    // Selección rápida por Macro-Bloque
+    document.querySelectorAll('.toggle-block-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const blockId = e.currentTarget.dataset.block;
+            const targetBlock = groupedBlocks.find(b => b.id === blockId);
+            if (!targetBlock) return;
+
+            const allSelected = targetBlock.available.every(i => State.activeIslands.includes(i));
+            if (allSelected) {
+                State.activeIslands = State.activeIslands.filter(i => !targetBlock.available.includes(i));
+            } else {
+                const merged = new Set([...State.activeIslands, ...targetBlock.available]);
+                State.activeIslands = Array.from(merged);
+            }
+
+            State.isIslandsMenuOpen = true;
             renderMainMenu();
         });
     });
